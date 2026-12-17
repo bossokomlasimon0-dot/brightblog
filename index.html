@@ -743,6 +743,12 @@
   }
 
 </style>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="BrightBlog" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 </head>
 <body>
 
@@ -3435,5 +3441,8 @@
 
 })();
 </script>
+<style>#installAppBtn{position:fixed;right:16px;bottom:96px;z-index:9999;border:0;border-radius:999px;padding:13px 18px;background:linear-gradient(135deg,#0a84ff,#64d2ff);color:white;font:700 15px system-ui;box-shadow:0 12px 35px rgba(10,132,255,.45);cursor:pointer}#installAppBtn[hidden]{display:none}</style>
+<button id="installAppBtn" hidden>📲 Installer BrightBlog</button>
+<script>(function(){let deferred;const btn=document.getElementById('installAppBtn');const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;if(!standalone&&/iPhone|iPad|iPod/i.test(navigator.userAgent)){btn.hidden=false;btn.onclick=()=>alert('Pour installer BrightBlog : touche Partager, puis « Sur l’écran d’accueil ».');}window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=false;});btn.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;btn.hidden=true;});window.addEventListener('appinstalled',()=>{btn.hidden=true;});if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}})();</script>
 </body>
 </html>
